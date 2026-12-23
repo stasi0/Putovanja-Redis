@@ -1,0 +1,51 @@
+using TravelRedis.Redis;
+using TravelRedis.BackgroundServices;
+using TravelRedis.Hubs;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHostedService<ViewerCleanupService>();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddSignalR();
+builder.Services.AddHostedService<NotificationSubscriber>();
+builder.Services.AddHostedService<NotificationSubscriber>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+        policy.WithOrigins(
+            "http://127.0.0.1:5500",
+            "http://localhost:5500"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials());
+});
+
+var app = builder.Build();
+
+app.UseCors("FrontendPolicy");
+
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "TravelRedis v1");
+    options.RoutePrefix = string.Empty;
+});
+
+app.MapGet("/redis-test", () =>
+{
+    using var redis = new RedisConnection().GetClient();
+
+    var response = redis.Ping();
+
+    return response ? "Redis connection successful!" : "Redis connection failed!";
+});
+
+app.MapControllers();
+
+app.MapHub<NotificationHub>("/notificationHub");
+
+app.Run();

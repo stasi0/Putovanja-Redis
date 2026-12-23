@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Upravljanje planom putovanja</title>
+</head>
+<body>
+    <h1>Plan putovanja – organizator</h1>
+
+    <h2>Dodavanje aktivnosti</h2>
+
+    <button type="button" id="newActivityButton">
+        Nova aktivnost
+    </button>
+
+    <form id="activityForm">
+        <label>Naziv aktivnosti:</label>
+        <input type="text" id="title" required>
+        <br><br>
+
+        <label>Opis:</label>
+        <textarea id="description"></textarea>
+        <br><br>
+
+        <label>Datum:</label>
+        <input type="date" id="date" required>
+        <br><br>
+
+        <label>Vreme:</label>
+        <input type="time" id="time" required>
+        <br><br>
+
+        <button type="submit">Dodaj aktivnost</button>
+    </form>
+
+    <h2>Ankete grupe</h2>
+
+    <div id="polls">
+        Učitavanje anketa...
+    </div>
+
+    <div id="pollResults"></div>
+
+    <h2>Zajednički plan</h2>
+
+    <div id="itinerary"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="itinerary-admin.js"></script>
+</body>
+</html>
