@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Istraži grupna putovanja i njihove povezane rute, gradove, noćenja i turističke sadržaje.">
+    <title>Putovanja | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="putovanja.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a class="nav-highlight" href="putovanja.html" aria-current="page">Putovanja <span aria-hidden="true">↗</span></a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a href="pronadji.html">Pronađi</a>
+        </nav>
+    </header>
+
+    <main class="trips-page">
+        <section class="destinations-intro trips-intro">
+            <div class="intro-kicker"><span class="intro-line"></span> JEDNO PUTOVANJE, VIŠE OTKRIĆA</div>
+            <h1>Otkrij svet kroz <em>povezane rute.</em></h1>
+            <p>Putovanje nije samo jedna lokacija. Istraži redosled gradova, broj noćenja u svakom od njih, turističke sadržaje i agenciju koja organizuje putovanje.</p>
+        </section>
+
+        <section class="graph-route-explainer" aria-labelledby="graph-route-title">
+            <div class="graph-explainer-copy">
+                <p class="graph-explainer-kicker">KAKO NEO4J POVEZUJE PODATKE</p>
+                <h2 id="graph-route-title">Ruta je više od spiska gradova.</h2>
+                <p>Aplikacija prati veze u grafu: od putovanja do destinacija koje posećuje, a zatim od svake destinacije do njenih turističkih sadržaja.</p>
+            </div>
+            <div class="graph-path" aria-label="Putovanje, POSECUJE, Destinacija, SADRZI, Turistički sadržaj">
+                <span class="graph-node">Putovanje</span>
+                <span class="graph-edge">POSEĆUJE</span>
+                <span class="graph-node">Destinacija</span>
+                <span class="graph-edge">SADRŽI</span>
+                <span class="graph-node">Turistički sadržaj</span>
+            </div>
+            <p class="graph-edge-note"><strong>Važno:</strong> redosled obilaska i broj noćenja nisu tekst u opisu putovanja — čuvaju se kao osobine veze <code>POSECUJE</code>.</p>
+        </section>
+
+        <section class="trip-toolbar" aria-label="Pretraga i filtriranje putovanja">
+            <div class="trip-toolbar-left">
+                <p class="trip-count" id="trip-count">Učitavanje putovanja...</p>
+                <div class="trip-filter-buttons" role="group" aria-label="Vrsta putovanja">
+                    <button type="button" class="trip-filter is-active" data-filter="all" aria-pressed="true">Sva putovanja</button>
+                    <button type="button" class="trip-filter" data-filter="multi" aria-pressed="false">Višegradske ture</button>
+                    <button type="button" class="trip-filter" data-filter="single" aria-pressed="false">Jedna destinacija</button>
+                </div>
+            </div>
+            <label class="trip-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="trip-search" placeholder="Pretraži putovanje, grad ili agenciju..." autocomplete="off">
+            </label>
+        </section>
+
+        <section class="trip-grid" id="trip-grid" aria-live="polite">
+            <div class="loading-state">Povezujem se sa bazom i učitavam rute...</div>
+        </section>
+        <p class="trip-empty-state" id="trip-empty-state" hidden>Nema putovanja koja odgovaraju izabranim kriterijumima.</p>
+
+        <section class="trip-neo4j-note">
+            <div class="trip-neo4j-note-mark" aria-hidden="true">↗</div>
+            <div>
+                <p class="graph-explainer-kicker">OD PODATAKA DO PREPORUKE</p>
+                <h2>Gradovi, sadržaji i interesovanja povezani su u jednu celinu.</h2>
+                <p>Na stranici „Pronađi“ iste veze omogućavaju da se interesovanja putnika uporede sa sadržajima destinacija i da se predlože slična ili manje poznata mesta.</p>
+                <a class="text-link" href="pronadji.html">Istraži preporuke <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

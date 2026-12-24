@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upoznaj turističke agencije koje organizuju putovanja.">
+    <title>Turističke agencije | Grupna putovanja</title>
+
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="agencije.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a class="nav-current" href="agencije.html" aria-current="page">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="agency-page">
+        <section class="agency-intro" aria-labelledby="agency-title">
+            <div class="agency-eyebrow"><span></span> PARTNERI ZA TVOJA PUTOVANJA</div>
+            <h1 id="agency-title">Turističke <em>agencije</em></h1>
+            <p>
+                Upoznaj agencije koje organizuju putovanja i pronađi informacije
+                potrebne za planiranje sledeće avanture.
+            </p>
+        </section>
+
+        <section class="agency-directory" aria-label="Spisak turističkih agencija">
+            <div class="agency-directory-heading">
+                <span>NAŠE AGENCIJE</span>
+                <span id="agency-count">Učitavanje...</span>
+            </div>
+
+            <div id="agency-loading" class="agency-status" role="status">
+                Učitavanje turističkih agencija...
+            </div>
+            <div id="agency-error" class="agency-status agency-error" role="alert" hidden></div>
+            <div id="agency-list" class="agency-list"></div>
+            <div id="agency-empty" class="agency-status" hidden>
+                Trenutno nema evidentiranih turističkih agencija.
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

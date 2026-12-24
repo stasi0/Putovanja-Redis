@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pregledaj turističke ponude, njihove destinacije, cene i agencije koje ih promovišu.">
+    <title>Ponude | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="ponude.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a class="nav-current" href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="offers-page">
+        <section class="offers-intro">
+            <div class="intro-kicker"><span class="intro-line"></span> PUTOVANJA PO POSEBNIM USLOVIMA</div>
+            <h1>Pronađi ponudu za <em>svoje sledeće putovanje.</em></h1>
+            <p>Pregledaj izdvojene aranžmane, uporedi cene i upoznaj destinacije, putovanja i turističke agencije koje stoje iza svake ponude.</p>
+        </section>
+
+        <section class="offer-toolbar" aria-label="Pretraga ponuda">
+            <div class="offer-count" id="offer-count">Istraži naše ponude</div>
+            <label class="offer-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="offer-search" placeholder="Pretraži ponudu, destinaciju ili agenciju..." autocomplete="off">
+            </label>
+        </section>
+
+        <section class="offer-grid" id="offer-grid" aria-live="polite">
+            <div class="loading-state">Učitavanje ponuda...</div>
+        </section>
+        <p class="empty-state" id="offer-empty-state" hidden>Nismo pronašli ponudu koja odgovara pretrazi.</p>
+        <p class="offer-page-note">Ponude su prikazane sa datumima objave i isteka. Istekle ponude ostaju dostupne za pregled informacija.</p>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

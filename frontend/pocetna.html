@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grupna putovanja — otkrij destinacije, zanimljiva mesta i saputnike.">
+    <title>Grupna putovanja | Otkrij svet zajedno</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8AaWg13V8WVloGGs8UybOqXLJRFJHr53rkNxDylp0EQ&s=10">
+            <div class="hero-shade"></div>
+
+            <div class="hero-content">
+                <p class="eyebrow"><span></span> GRUPNA PUTOVANJA</p>
+                <h1 id="hero-title">Putovanja su lepša kada se <em>dele.</em></h1>
+                <p class="hero-description">
+                    Otkrij zanimljive destinacije, istraži mesta vredna pamćenja
+                    i pronađi ljude koji žele da svet upoznaju baš kao i ti.
+                </p>
+                <a class="primary-button" href="destinacije.html">
+                    Otkrij destinacije <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="note-line"></span>
+                <span>PRONAĐI SVOJE SLEDEĆE PUTOVANJE</span>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="about-title">
+            
+
+            <div class="about-copy">
+                <h2 id="about-title">Više od putovanja.<br><em>Nova iskustva i poznanstva.</em></h2>
+                <div class="about-text">
+                    <p>
+                        Verujemo da putovanje nije samo odlazak na novu destinaciju.
+                        To je prilika da upoznamo drugačije kulture, otkrijemo
+                        skrivena mesta i doživimo nešto novo.
+                    </p>
+                    <p>
+                        Na jednom mestu možeš da istražiš destinacije, turističke
+                        ponude i zanimljive aktivnosti, ali i da pronađeš putnike
+                        sa sličnim interesovanjima. Jer neka od najlepših
+                        putovanja počinju dobrim društvom.
+                    </p>
+                    <a class="text-link" href="pronadji.html">
+                        Pronađi saputnike <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing-strip" aria-label="Poziv za istraživanje">
+            <p>SVET ČEKA DA GA OTKRIJEŠ.</p>
+            <a href="destinacije.html" aria-label="Pogledaj destinacije">Istraži <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+     
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

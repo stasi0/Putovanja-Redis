@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detaljne informacije o destinaciji i njenim turističkim sadržajima.">
+    <title>Detalji destinacije | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="detaljiDestinacije.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a class="nav-current" href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="destination-detail-page">
+        <a class="offer-back-link" href="destinacije.html">← Nazad na destinacije</a>
+
+        <div id="detail-loading" class="detail-status" role="status">
+            Učitavanje destinacije...
+        </div>
+
+        <div id="detail-error" class="detail-status detail-error" role="alert" hidden></div>
+
+        <div id="detail-content" hidden>
+            <section id="destination-overview" class="destination-overview"></section>
+
+            <div class="destination-content-sections">
+                <section id="znamenitosti-section" class="destination-content-section">
+                    <h2>Znamenitosti</h2>
+                    <div id="znamenitosti-list"></div>
+                </section>
+
+                <section id="restorani-section" class="destination-content-section">
+                    <h2>Restorani</h2>
+                    <div id="restorani-list"></div>
+                </section>
+
+                <section id="muzeji-section" class="destination-content-section">
+                    <h2>Muzeji</h2>
+                    <div id="muzeji-list"></div>
+                </section>
+
+                <section id="plaze-section" class="destination-content-section">
+                    <h2>Plaže</h2>
+                    <div id="plaze-list"></div>
+                </section>
+
+                <section id="dogadjaji-section" class="destination-content-section">
+                    <h2>Događaji</h2>
+                    <div id="dogadjaji-list"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rezerviši putovanje ili turističku aktivnost.">
+    <title>Rezervacije | Grupna putovanja</title>
+
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="rezervacije.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a class="nav-current" href="rezervacije.html" aria-current="page">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="reservations-page">
+        <section class="reservations-intro" aria-labelledby="reservations-title">
+            <div class="reservations-eyebrow"><span></span> TVOJE SLEDEĆE ISKUSTVO POČINJE OVDE</div>
+            <h1 id="reservations-title">Planiraj. Rezerviši. <em>Doživi.</em></h1>
+            <p>
+                Izaberi organizovano putovanje ili rezerviši pojedinačnu aktivnost
+                na destinaciji koju želiš da upoznaš.
+            </p>
+        </section>
+
+        <div id="reservations-page-status" class="reservations-page-status" role="status" hidden></div>
+
+        <section class="reservation-options" aria-label="Vrste rezervacija">
+            <!-- REZERVACIJA PUTOVANJA -->
+            <article class="reservation-card reservation-card-trip">
+                <div class="reservation-card-top">
+                    <div class="reservation-icon" aria-hidden="true">✈</div>
+                    <span class="reservation-index">01 / PUTOVANJE</span>
+                </div>
+
+                <h2>Rezervacija <em>putovanja</em></h2>
+                <p class="reservation-card-description">
+                    Izaberi organizovano putovanje i broj putnika. Datumi polaska i povratka prikazuju se automatski.
+                </p>
+
+                <form id="trip-booking-form" class="booking-form">
+                    <div class="form-field">
+                        <label for="trip-traveller">Putnik</label>
+                        <select id="trip-traveller" name="idPutnika" required>
+                            <option value="">Učitavanje putnika...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="trip-choice">Izaberi putovanje</label>
+                        <select id="trip-choice" name="idPutovanja" required>
+                            <option value="">Učitavanje putovanja...</option>
+                        </select>
+                    </div>
+
+                    <div id="trip-preview" class="selection-preview" hidden>
+                        <div class="preview-heading">DETALJI IZABRANOG PUTOVANJA</div>
+                        <h3 id="trip-preview-title"></h3>
+                        <p id="trip-preview-description" class="preview-description"></p>
+                        <div class="preview-facts">
+                            <span id="trip-preview-location"></span>
+                            <span id="trip-preview-dates"></span>
+                            <span id="trip-preview-transport"></span>
+                            <span id="trip-preview-status"></span>
+                        </div>
+                        <div class="price-line">
+                            <span>Cena po osobi</span>
+                            <strong id="trip-price-per-person">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="trip-people">Broj osoba</label>
+                        <input id="trip-people" name="brojOsoba" type="number" min="1" max="20" value="1" required>
+                    </div>
+
+                    <div class="booking-total">
+                        <span>Ukupna cena</span>
+                        <strong id="trip-total">—</strong>
+                        <small>Obračun: cena po osobi × broj osoba</small>
+                    </div>
+
+                    <button class="booking-submit" type="submit" id="trip-submit">
+                        Rezerviši putovanje <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-footnote">Rezervacija se beleži u bazi sa statusom „Evidentirana“.</p>
+                    <div id="trip-form-message" class="form-message" role="status" hidden></div>
+                </form>
+            </article>
+
+            <!-- REZERVACIJA AKTIVNOSTI -->
+            <article class="reservation-card reservation-card-activity">
+                <div class="reservation-card-top">
+                    <div class="reservation-icon" aria-hidden="true">✦</div>
+                    <span class="reservation-index">02 / AKTIVNOST</span>
+                </div>
+
+                <h2>Rezervacija <em>aktivnosti</em></h2>
+                <p class="reservation-card-description">
+                    Odaberi znamenitost, muzej, plažu, restoran ili događaj i isplaniraj posetu.
+                </p>
+
+                <form id="activity-booking-form" class="booking-form">
+                    <div class="form-field">
+                        <label for="activity-traveller">Putnik</label>
+                        <select id="activity-traveller" name="idPutnika" required>
+                            <option value="">Učitavanje putnika...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="activity-category">Vrsta aktivnosti</label>
+                        <select id="activity-category" name="tipAktivnosti" required>
+                            <option value="">Izaberi kategoriju</option>
+                            <option value="Znamenitosti">Znamenitosti</option>
+                            <option value="Muzeji">Muzeji</option>
+                            <option value="Plaza">Plaže</option>
+                            <option value="Restoran">Restorani</option>
+                            <option value="Dogadjaj">Događaji</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="activity-choice">Izaberi aktivnost</label>
+                        <select id="activity-choice" name="idAktivnosti" required disabled>
+                            <option value="">Prvo izaberi kategoriju</option>
+                        </select>
+                    </div>
+
+                    <div id="activity-preview" class="selection-preview activity-preview" hidden>
+                        <div class="activity-preview-layout">
+                            <img id="activity-preview-image" src="" alt="" hidden>
+                            <div class="activity-preview-copy">
+                                <div class="preview-heading" id="activity-preview-category">IZABRANA AKTIVNOST</div>
+                                <h3 id="activity-preview-title"></h3>
+                                <p id="activity-preview-description" class="preview-description"></p>
+                                <div class="preview-facts">
+                                    <span id="activity-preview-location"></span>
+                                    <span id="activity-preview-detail"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="activity-date">Datum posete</label>
+                            <input id="activity-date" name="datumPosete" type="date" required>
+                            <small id="activity-date-hint" class="field-hint">Izaberi datum posete.</small>
+                        </div>
+                        <div class="form-field">
+                            <label for="activity-people">Broj osoba</label>
+                            <input id="activity-people" name="brojOsoba" type="number" min="1" max="20" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="price-line activity-unit-price-line">
+                        <span>Cena po osobi</span>
+                        <strong id="activity-price-per-person">—</strong>
+                    </div>
+
+                    <div class="booking-total">
+                        <span>Ukupna cena</span>
+                        <strong id="activity-total">—</strong>
+                        <small id="activity-price-hint">Obračun: cena po osobi × broj osoba</small>
+                    </div>
+
+                    <button class="booking-submit" type="submit" id="activity-submit">
+                        Rezerviši aktivnost <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-footnote">Rezervacija se beleži u bazi sa statusom „Evidentirana“.</p>
+                    <div id="activity-form-message" class="form-message" role="status" hidden></div>
+                </form>
+            </article>
+        </section>
+
+        <section class="reservation-note" aria-label="Informacije o rezervacijama">
+            <span class="note-mark">i</span>
+            <p>
+                Za kreiranje rezervacije potrebno je izabrati putnika iz postojeće baze.
+                Rezervacija će biti povezana sa izabranim putovanjem ili aktivnošću.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

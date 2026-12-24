@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Istraži destinacije i pronađi svoje sledeće grupno putovanje.">
+    <title>Destinacije | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="destinacije.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a class="nav-current" href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="destinations-page">
+        <section class="destinations-intro">
+            <div class="intro-kicker"><span class="intro-line"></span> MESTA KOJA VREDI DOŽIVETI</div>
+            <h1>Izaberi svoje <em>sledeće odredište.</em></h1>
+            <p>Od živopisnih evropskih gradova do udaljenih obala i neobičnih predela — pronađi mesto koje će postati deo tvoje sledeće priče.</p>
+        </section>
+
+        <section class="destination-toolbar" aria-label="Pretraga destinacija">
+            <div class="destination-count" id="destination-count">Istraži naše destinacije</div>
+            <label class="destination-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="destination-search" placeholder="Pretraži grad ili državu..." autocomplete="off">
+            </label>
+        </section>
+
+        <section class="destination-grid" id="destination-grid" aria-live="polite">
+            <div class="loading-state">Učitavanje destinacija...</div>
+        </section>
+        <p class="empty-state" id="empty-state" hidden>Nismo pronašli destinaciju koja odgovara pretrazi.</p>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Istraži restorane, događaje, muzeje, plaže i znamenitosti na destinacijama iz naše ponude.">
+    <title>Aktivnosti | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <script src="main.js" defer></script>
+    <script src="aktivnosti.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a class="nav-current" href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="activities-page">
+        <section class="activities-intro">
+            <div class="intro-kicker"><span class="intro-line"></span> DOŽIVLJAJI NA JEDNOM MESTU</div>
+            <h1>Otkrij šta sve možeš da <em>doživiš.</em></h1>
+            <p>Od lokalnih restorana i kulturnih događaja do muzeja, plaža i znamenitosti — istraži sadržaje koji svako putovanje čine posebnim.</p>
+        </section>
+
+        <section class="activities-toolbar" aria-label="Pretraga aktivnosti">
+            <div class="activities-count" id="activities-count" aria-live="polite">Učitavanje aktivnosti...</div>
+            <label class="activities-search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="activities-search" placeholder="Pretraži naziv, lokaciju ili opis..." autocomplete="off">
+            </label>
+        </section>
+
+        <nav class="activity-category-nav" aria-label="Kategorije aktivnosti">
+            <button class="activity-filter is-active" type="button" data-category="sve" aria-pressed="true">Sve aktivnosti</button>
+            <button class="activity-filter" type="button" data-category="restorani" aria-pressed="false">Restorani</button>
+            <button class="activity-filter" type="button" data-category="dogadjaji" aria-pressed="false">Događaji</button>
+            <button class="activity-filter" type="button" data-category="muzeji" aria-pressed="false">Muzeji</button>
+            <button class="activity-filter" type="button" data-category="plaze" aria-pressed="false">Plaže</button>
+            <button class="activity-filter" type="button" data-category="znamenitosti" aria-pressed="false">Znamenitosti</button>
+        </nav>
+
+        <div class="activity-sections" id="activity-sections" aria-live="polite">
+            <div class="activity-loading">Učitavanje sadržaja iz baze...</div>
+        </div>
+        <p class="activity-global-empty" id="activity-global-empty" hidden>Nema aktivnosti koje odgovaraju unetoj pretrazi.</p>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

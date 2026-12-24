@@ -1,0 +1,188 @@
+
+========== backend\Controllers ==========
+
+--- ItineraryController.cs ---
+[Route("api/[controller]")]
+[HttpPost("add")]
+public IActionResult AddActivity(ItineraryActivity activity)
+[HttpGet("{groupId}")]
+public IActionResult GetActivities(string groupId)
+[HttpPut("update")]
+public IActionResult UpdateActivity(ItineraryActivity activity)
+[HttpDelete("delete")]
+public IActionResult DeleteActivity(string groupId, string activityId)
+
+--- NotificationsController.cs ---
+[Route("api/[controller]")]
+[HttpPost("send")]
+public IActionResult SendNotification(string message)
+
+--- OfferViewersController.cs ---
+[Route("api/[controller]")]
+[HttpPost("start")]
+public IActionResult StartViewing(string offerId, string userId)
+[HttpDelete("stop")]
+public IActionResult StopViewing(string offerId, string userId)
+[HttpGet("count")]
+public IActionResult GetViewerCount(string offerId)
+[HttpDelete("remove-inactive")]
+public IActionResult RemoveInactiveViewers(string offerId)
+[HttpPost("heartbeat")]
+public IActionResult RefreshActivity(string offerId, string userId)
+[HttpGet("viewers")]
+public IActionResult GetActiveViewers(string offerId)
+[HttpGet("daily-views")]
+public IActionResult GetDailyViews(string offerId)
+
+--- PollsController.cs ---
+[Route("api/[controller]")]
+[HttpPost("create")]
+public IActionResult CreatePoll(Poll poll)
+[HttpPost("{pollId}/vote")]
+public IActionResult Vote(
+[HttpGet("{pollId}/results")]
+public IActionResult GetResults(string pollId)
+[HttpGet("{pollId}")]
+public IActionResult GetPoll(string pollId)
+[HttpPost("{pollId}/close")]
+public IActionResult ClosePoll(string pollId)
+[HttpGet("all")]
+public IActionResult GetAllPolls()
+
+--- SearchController.cs ---
+[Route("api/[controller]")]
+[HttpGet]
+public IActionResult Search(string searchTerm)
+
+========== neo4j\Controller ==========
+
+--- DestinacijaController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SveDestinacije")]
+public async Task<ActionResult<List<Destinacije>>> SveDestinacije() =>
+[HttpGet("PronadjiDestinaciju/{id}")]
+public async Task<ActionResult<Destinacije>> PronadjiDestinaciju(int id)
+[HttpGet("PutanjaIzmedjuDestinacija")]
+public async Task<IActionResult> PutanjaIzmedjuDestinacija(
+[HttpGet("PreporuciManjePoznateDestinacije/{putnikId}")]
+public async Task<ActionResult<List<ManjePoznateDestinacijeDTO>>> PreporuciManjePoznateDestinacije(int putnikId)
+[HttpGet("SviSadrzajiDestinacije")]
+public async Task<IActionResult> SviSadrzajiDestinacije(string nazivDestinacije)
+[HttpGet("PretragaDestinacijaPoPreferenciji")]
+public async Task<IActionResult> PretragaDestinacijaPoPreferenciji(string kategorija)
+[HttpGet("PredloziSlicneDestinacije")]
+public async Task<IActionResult> PredloziSlicneDestinacije(string nazivDestinacije)
+[HttpGet("SadrzajKategorije")]
+public async Task<IActionResult> SadrzajKategorije(string nazivDestinacije, string kategorija)
+[HttpGet("DogadjajiNaDestinaciji")]
+public async Task<IActionResult> DogadjajiNaDestinaciji(string nazivDestinacije)
+
+--- DogadjajController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SviDogadjaji")]
+public async Task<ActionResult<List<Dogadjaj>>> SviDogadjaji() =>
+[HttpGet("PronadjiDogadjaj/{id}")]
+public async Task<ActionResult<Dogadjaj>> PronadjiDogadjaj(int id)
+
+--- MuzejController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SviMuzeji")]
+public async Task<ActionResult<List<Muzeji>>> SviMuzeji() =>
+[HttpGet("PronadjiMuzej/{id}")]
+public async Task<ActionResult<Muzeji>> PronadjiMuzej(int id)
+[HttpGet("FiltriranjePoCeniUlaznice")]
+public async Task<IActionResult> FiltriranjePoCeniUlaznice()
+[HttpGet("FiltriranjePoTipu")]
+public async Task<IActionResult> FiltriranjePoTipu()
+
+--- PlazaController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SvePlaze")]
+public async Task<ActionResult<List<Plaza>>> SvePlaze() =>
+[HttpGet("PronadjiPlazu/{id}")]
+public async Task<ActionResult<Plaza>> PronadjiPlazu(int id)
+[HttpGet("FiltrirajPlaze")]
+public async Task<IActionResult> FiltrirajPlaze(
+
+--- PonudaController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SvePonude")]
+public async Task<IActionResult> SvePonude()
+[HttpGet("PronadjiPonudu/{id}")]
+public async Task<ActionResult<Ponuda>> PronadjiPonudu(int id)
+
+--- PreferencijePutnikaController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SvePreferencije")]
+public async Task<ActionResult<List<PreferencijaPutnika>>> SvePreferencije() =>
+[HttpGet("PronadjiPreferenciju/{id}")]
+public async Task<ActionResult<PreferencijaPutnika>> PronadjiPreferenciju(int id)
+
+--- PutnikController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SviPutnici")]
+public async Task<ActionResult<List<Putnik>>> SviPutnici() =>
+[HttpGet("PronadjiPutnika/{id}")]
+public async Task<ActionResult<Ponuda>> PronadjiPutnika(int id)
+[HttpGet("PutniciSaIstimPreferencijama")]
+public async Task<IActionResult> PutniciSaIstimPreferencijama([FromQuery] int? putnikId)
+[HttpGet("RezervacijeAktivnostiPutnika")]
+public async Task<IActionResult> RezervacijeAktivnostiPutnika(int idPutnika)
+[HttpGet("PutniciZaRezervaciju")]
+public async Task<IActionResult> PutniciZaRezervaciju()
+
+--- PutovanjaController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SvaPutovanja")]
+public async Task<ActionResult<List<Putovanje>>> SvaPutovanja() =>
+[HttpGet("PronadjiPutovanje/{id}")]
+public async Task<ActionResult<Putovanje>> PronadjiPutovanje(int id)
+[HttpGet("SvaPutovanjaSaRutom")]
+public async Task<ActionResult<List<PutovanjeSaRutomDTO>>> SvaPutovanjaSaRutom() =>
+[HttpPost("PreporuciZaGrupu")]
+public async Task<IActionResult> PreporuciZaGrupu([FromBody] GrupnaPreporukaZahtevDTO zahtev)
+
+--- RestoranController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SviRestorani")]
+public async Task<ActionResult<List<Restoran>>> SviRestorani() =>
+[HttpGet("PronadjiRestoran/{id}")]
+public async Task<ActionResult<Restoran>> PronadjiRestoran(int id)
+[HttpGet("SortitajRestoranPoOceni")]
+public async Task<IActionResult> SortitajRestoranPoOceni(bool rastuce = true)
+[HttpGet("SortitajRestoranPoTipuKuhinje")]
+public async Task<IActionResult> SortitajRestoranPoTipuKuhinje()
+[HttpGet("SortitajRestoranPoCenovniRang")]
+public async Task<IActionResult> SortitajRestoranPoCenovniRang(bool rastuce = true)
+
+--- RezervacijaAktivnostiController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SveRezervacijeAktivnosti")]
+public async Task<ActionResult<List<RezervacijaAktivnosti>>> SveRezervacijeAktivnosti() =>
+[HttpGet("PronadjiRezervacijuAktivnosti/{id}")]
+public async Task<ActionResult<RezervacijaAktivnosti>> PronadjiRezervacijuAktivnosti(int id)
+[HttpPost("KreirajRezervaciju")]
+public async Task<IActionResult> KreirajRezervaciju([FromBody] NovaRezervacijaAktivnostiDTO zahtev)
+
+--- RezervacijaPutovanja.cs ---
+[Route("api/[controller]")]
+[HttpGet("SveRezervacijePutovanja")]
+public async Task<ActionResult<List<RezervacijaPutovanja>>> SveRezervacijePutovanja() =>
+[HttpGet("PronadjiRezervacijuPutovanja/{id}")]
+public async Task<ActionResult<RezervacijaPutovanja>> PronadjiRezervacijuPutovanja(int id)
+[HttpPost("KreirajRezervaciju")]
+public async Task<IActionResult> KreirajRezervaciju(
+
+--- TuristickaAgencija.cs ---
+[Route("api/[controller]")]
+[HttpGet("SveTuristickeAgencije")]
+public async Task<ActionResult<List<TuristickaAgencija>>> SveTuristickeAgencije() =>
+[HttpGet("PronadjiTuristickuAgenciju/{id}")]
+public async Task<ActionResult<TuristickaAgencija>> PronadjiTuristickuAgenciju(int id)
+
+--- ZnamenitostController.cs ---
+[Route("api/[controller]")]
+[HttpGet("SveZnamenitosti")]
+public async Task<ActionResult<List<Znamenitosti>>> SveZnamenitosti() =>
+[HttpGet("PronadjiZnamenitost/{id}")]
+public async Task<ActionResult<Znamenitosti>> PronadjiZnamenitost(int id)

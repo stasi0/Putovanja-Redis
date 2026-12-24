@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pronađi saputnike, slične destinacije, manje poznata mesta i putovanja za grupu prema zajedničkim interesovanjima.">
+    <title>Pronađi | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="pronadji.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html" aria-current="page">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="find-page">
+        <section class="destinations-intro find-intro">
+            <div class="intro-kicker"><span class="intro-line"></span> PUTOVANJE PO TVOJOJ MERI</div>
+            <h1>Pronađi ono što <em>tražiš.</em></h1>
+            <p>Dobro društvo, destinacije slične tvom ukusu, mesta koja još nisu otkrili svi ili putovanja prema tvojim interesovanjima. Izaberi šta želiš da pronađeš i prepusti preporuke našoj bazi.</p>
+        </section>
+
+        <section class="find-options has-preference-search" aria-label="Izaberi šta želiš da pronađeš">
+            <article class="find-option" data-find-card="companions">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="companions-panel">
+                    <span class="find-option-index">01 / LJUDI</span>
+                    <span class="find-option-symbol" aria-hidden="true">↗</span>
+                    <span class="find-option-title">Pronađi<br><em>saputnike.</em></span>
+                    <span class="find-option-description">Upoznaj putnike koji dele tvoja interesovanja i možda žele da otkriju iste predele.</span>
+                    <span class="find-option-action">Pronađi saputnike <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="companions-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">ZAJEDNIČKA INTERESOVANJA</p>
+                        <h2>Koji putnik si ti?</h2>
+                        <p>Izaberi putnika iz baze. Pronaći ćemo druge putnike sa zajedničkim interesovanjima i rangirati ih prema procentu sličnosti.</p>
+                    </div>
+                    <form id="companions-form" class="find-form">
+                        <label for="companions-traveller">Izaberi putnika</label>
+                        <select id="companions-traveller" required>
+                            <option value="">Učitavanje putnika...</option>
+                        </select>
+                        <button class="find-submit" type="submit">Pronađi saputnike <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="find-note">Rezultati se zasnivaju na preferencijama koje su već povezane sa putnicima u bazi.</p>
+                    <div class="find-results" id="companions-results" aria-live="polite"></div>
+                </div>
+            </article>
+
+            <article class="find-option" data-find-card="similar">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="similar-panel">
+                    <span class="find-option-index">02 / INSPIRACIJA</span>
+                    <span class="find-option-symbol" aria-hidden="true">⌖</span>
+                    <span class="find-option-title">Pronađi slične<br><em>destinacije.</em></span>
+                    <span class="find-option-description">Dopala ti se neka destinacija? Otkrij druga mesta sa sličnim sadržajima i interesovanjima.</span>
+                    <span class="find-option-action">Istraži slična mesta <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="similar-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">JOŠ MESTA PO TVOM UKUSU</p>
+                        <h2>Koja destinacija ti se dopada?</h2>
+                        <p>Izaberi destinaciju, a mi ćemo pronaći druge koje imaju turističke sadržaje sa sličnim preferencijama.</p>
+                    </div>
+                    <form id="similar-form" class="find-form">
+                        <label for="similar-destination">Polazna destinacija</label>
+                        <select id="similar-destination" required>
+                            <option value="">Učitavanje destinacija...</option>
+                        </select>
+                        <button class="find-submit" type="submit">Prikaži slične destinacije <span aria-hidden="true">→</span></button>
+                    </form>
+                    <div class="find-results find-results-destinations" id="similar-results" aria-live="polite"></div>
+                </div>
+            </article>
+
+            <article class="find-option" data-find-card="hidden-gems">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="hidden-gems-panel">
+                    <span class="find-option-index">03 / OTKRIVANJE</span>
+                    <span class="find-option-symbol" aria-hidden="true">✳</span>
+                    <span class="find-option-title">Pronađi manje<br><em>poznata mesta.</em></span>
+                    <span class="find-option-description">Zaobiđi uobičajene turističke rute i otkrij mirnije destinacije koje odgovaraju tvojim interesovanjima.</span>
+                    <span class="find-option-action">Otkrij skrivena mesta <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="hidden-gems-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">MANJE GUŽVE, VIŠE OTKRIĆA</p>
+                        <h2>Za koga tražimo preporuke?</h2>
+                        <p>Izaberi putnika i pronaći ćemo manje posećene destinacije, rangirane prema poklapanju sa njegovim interesovanjima.</p>
+                    </div>
+                    <form id="hidden-gems-form" class="find-form">
+                        <label for="hidden-gems-traveller">Izaberi putnika</label>
+                        <select id="hidden-gems-traveller" required>
+                            <option value="">Učitavanje putnika...</option>
+                        </select>
+                        <button class="find-submit" type="submit">Pronađi manje poznata mesta <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="find-note">Rezultati prikazuju procenat poklapanja, zajedničke preferencije i turističke sadržaje koji opravdavaju preporuku.</p>
+                    <div class="find-results find-results-destinations" id="hidden-gems-results" aria-live="polite"></div>
+                </div>
+            </article>
+
+            <article class="find-option" data-find-card="preferences">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="preferences-panel">
+                    <span class="find-option-index">04 / PO TVOM UKUSU</span>
+                    <span class="find-option-symbol" aria-hidden="true">✧</span>
+                    <span class="find-option-title">Pronađi destinacije<br><em>prema interesovanjima.</em></span>
+                    <span class="find-option-description">Odaberi šta te najviše zanima — kultura, priroda, gastronomija ili druge kategorije koje su evidentirane u bazi.</span>
+                    <span class="find-option-action">Pronađi destinaciju po interesovanju <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="preferences-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">DESTINACIJE PO TVOM UKUSU</p>
+                        <h2>Šta te najviše zanima?</h2>
+                        <p>Izaberi kategoriju interesovanja. Prikazaćemo destinacije koje imaju turističke sadržaje povezane sa tom kategorijom.</p>
+                    </div>
+                    <form id="preference-search-form" class="find-form">
+                        <label for="preference-category">Kategorija interesovanja</label>
+                        <select id="preference-category" required disabled>
+                            <option value="">Učitavanje kategorija...</option>
+                        </select>
+                        <button class="find-submit" type="submit" disabled>Pronađi destinacije <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="find-note">Kategorije se učitavaju iz postojećih preferencija u bazi. Rezultati zavise od veza između destinacija, turističkih sadržaja i preferencija.</p>
+                    <div class="find-results find-results-destinations" id="preferences-results" aria-live="polite"></div>
+                </div>
+            </article>
+
+            <article class="find-option find-option-group" data-find-card="group-trips">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="group-trips-panel">
+                    <span class="find-option-index">05 / ZAJEDNIČKI IZBOR</span>
+                    <span class="find-option-symbol" aria-hidden="true">◎</span>
+                    <span class="find-option-title">Pronađi putovanje<br><em>za svoju grupu.</em></span>
+                    <span class="find-option-description">Izaberi više putnika. Uporedi njihova interesovanja sa sadržajima na rutama budućih putovanja.</span>
+                    <span class="find-option-action">Uskladi interesovanja grupe <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="group-trips-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">ZAJEDNIČKA PREPORUKA</p>
+                        <h2>Ko zajedno putuje?</h2>
+                        <p>Izaberi od dva do pet putnika iz baze. Preporuke se računaju na osnovu njihovih preferencija i turističkih sadržaja u gradovima koje putovanje obuhvata.</p>
+                    </div>
+                    <form id="group-trips-form" class="find-group-form">
+                        <div class="find-group-travellers" id="group-travellers-list" aria-label="Izbor putnika">
+                            <p class="find-message">Učitavanje putnika...</p>
+                        </div>
+                        <div class="find-group-form-footer">
+                            <p class="find-note" id="group-selected-count" aria-live="polite">Izabrano: 0 od 5 (potrebna su najmanje 2 putnika)</p>
+                            <button class="find-submit" type="submit">Pronađi putovanja za grupu <span aria-hidden="true">→</span></button>
+                        </div>
+                    </form>
+                    <p class="find-note">Otkazana i već započeta putovanja se ne nude. Procenat grupe je prosek individualnih poklapanja, a rezultati se dodatno rangiraju tako da se prednost daje putovanju koje najmanje zanemaruje interesovanja bilo kog člana grupe.</p>
+                    <div class="find-group-results" id="group-trips-results" aria-live="polite"></div>
+                </div>
+            </article>
+
+            <article class="find-option" data-find-card="destination-path">
+                <button class="find-option-trigger" type="button" aria-expanded="false" aria-controls="destination-path-panel">
+                    <span class="find-option-index">06 / GRAFSKA PUTANJA</span>
+                    <span class="find-option-symbol" aria-hidden="true">⌁</span>
+                    <span class="find-option-title">Poveži dve<br><em>destinacije.</em></span>
+                    <span class="find-option-description">Izaberi dva grada i otkrij kako su povezani kroz postojeće rute putovanja u grafu.</span>
+                    <span class="find-option-action">Pronađi putanju <span aria-hidden="true">→</span></span>
+                </button>
+                <div class="find-panel" id="destination-path-panel" hidden>
+                    <div class="find-panel-heading">
+                        <p class="find-panel-kicker">PRETRAGA PUTANJE U GRAFU</p>
+                        <h2>Kako su destinacije povezane?</h2>
+                        <p>Neo4j će pronaći najkraću putanju kroz veze koje su izvedene iz uzastopnih stanica postojećih putovanja.</p>
+                    </div>
+                    <form id="destination-path-form" class="find-form destination-path-form">
+                        <div class="destination-path-fields">
+                            <div>
+                                <label for="path-origin">Polazna destinacija</label>
+                                <select id="path-origin" required>
+                                    <option value="">Učitavanje destinacija...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="path-destination">Odredišna destinacija</label>
+                                <select id="path-destination" required>
+                                    <option value="">Učitavanje destinacija...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="find-submit" type="submit">Pronađi najkraću putanju <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="find-note">Putanja predstavlja povezanost u grafu, a ne izračunatu drumsku ili avionsku rutu. Baza ne sadrži podatke o kilometrima i vremenu putovanja između gradova.</p>
+                    <div class="find-results destination-path-results" id="destination-path-results" aria-live="polite"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="find-bottom-note">
+            <span aria-hidden="true">✦</span>
+            <p>Svako putovanje počinje dobrim izborom. Pronađi ono što ti najviše odgovara.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>

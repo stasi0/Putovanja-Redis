@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detaljne informacije o turističkoj ponudi, putovanju i agenciji.">
+    <title>Detalji ponude | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <script src="main.js" defer></script>
+    <script src="detaljiPonude.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html" aria-label="Grupna putovanja – početna">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Glavna navigacija">
+            <a href="destinacije.html">Destinacije</a>
+            <a class="nav-current" href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="offer-detail-page">
+        <a class="offer-back-link" href="ponude.html">← Nazad na ponude</a>
+        <div id="offer-detail-loading" class="detail-status" role="status">Učitavanje ponude...</div>
+        <div id="offer-detail-error" class="detail-status detail-error" role="alert" hidden></div>
+        <div id="offer-detail-content" hidden>
+            <section id="offer-detail-overview" class="offer-detail-overview"></section>
+            <section class="offer-stats">
+                <div class="offer-stat">
+                    <div class="offer-stat-icon">◉</div>
+                    <div>
+                        <span class="offer-stat-label">TRENUTNO PREGLEDAJU</span>
+                        <strong id="current-viewers">0</strong>
+                        <p>Korisnika trenutno pregleda ponude</p>
+                    </div>
+                </div>
+
+                <div class="offer-stat">
+                    <div class="offer-stat-icon">↗</div>
+                    <div>
+                        <span class="offer-stat-label">PREGLEDANO DANAS</span>
+                        <strong id="daily-views">0</strong>
+                        <p>Ukupno pregleda tokom dana</p>
+                    </div>
+                </div>
+            </section>
+            <div class="offer-detail-sections">
+                <section class="offer-detail-panel" id="offer-destination-panel">
+                    <p class="detail-eyebrow">GDE SE PUTUJE</p>
+                    <h2>Destinacija</h2>
+                    <div id="offer-destination-info"></div>
+                </section>
+                <section class="offer-detail-panel" id="offer-agency-panel">
+                    <p class="detail-eyebrow">KO STOJI IZA PONUDE</p>
+                    <h2>Turistička agencija</h2>
+                    <div id="offer-agency-info"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
+</body>
+</html>
