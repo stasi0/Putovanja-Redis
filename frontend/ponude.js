@@ -2,6 +2,7 @@ const OFFERS_API_URL = "http://localhost:5170/api/Ponuda/SvePonude";
 
 const offerGrid = document.querySelector("#offer-grid");
 const offerSearch = document.querySelector("#offer-search");
+const offerSuggestions = document.querySelector("#offer-suggestions");
 const offerCount = document.querySelector("#offer-count");
 const offerEmptyState = document.querySelector("#offer-empty-state");
 
@@ -166,6 +167,8 @@ async function loadOffers() {
 
 offerSearch?.addEventListener("input", () => {
     const term = normalize(offerSearch.value);
+
+    // Postojeća pretraga – filtriranje kartica ponuda
     const filtered = allOffers.filter(offer => [
         offer.naziv,
         offer.opis,
@@ -174,7 +177,55 @@ offerSearch?.addEventListener("input", () => {
         offer.nazivAgencije,
         offer.nazivPutovanja
     ].some(value => normalize(value).includes(term)));
+
     renderOffers(filtered);
+
+    // Ako je polje prazno, sakrivamo preporuke
+    offerSuggestions.replaceChildren();
+
+    if (!term) {
+        offerSuggestions.hidden = true;
+        return;
+    }
+
+    // Pronalazimo ponude koje odgovaraju unetom tekstu
+    const suggestions = allOffers.filter(offer => [
+        offer.naziv,
+        offer.nazivDestinacije,
+        offer.drzavaDestinacije
+    ].some(value => normalize(value).includes(term)));
+
+    if (suggestions.length === 0) {
+        offerSuggestions.hidden = true;
+        return;
+    }
+
+    // Prikazujemo najviše 6 preporuka
+    suggestions.slice(0, 6).forEach(offer => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "offer-suggestion";
+
+        const title = document.createElement("strong");
+        title.textContent = offer.naziv || "Ponuda bez naziva";
+
+        const destination = document.createElement("span");
+        destination.textContent = offer.nazivDestinacije || "Nepoznata destinacija";
+
+        const price = document.createElement("span");
+        price.textContent = formatPrice(offer.cena);
+
+        item.append(title, destination, price);
+
+        item.addEventListener("click", () => {
+            window.location.href =
+                `detaljiPonude.html?id=${encodeURIComponent(offer.id)}`;
+        });
+
+        offerSuggestions.appendChild(item);
+    });
+
+    offerSuggestions.hidden = false;
 });
 
 loadOffers();

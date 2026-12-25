@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="stil.css">
     <script src="main.js" defer></script>
     <script src="ponude.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+    <script src="obavestenja.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -25,6 +28,8 @@
             <a href="agencije.html">Turističke agencije</a>
             <a href="rezervacije.html">Rezervacije</a>
             <a href="aktivnosti.html">Aktivnosti</a>
+            <a href="obavestenja.html">Obavestenja</a>
+
             <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -42,6 +47,8 @@
                 <span aria-hidden="true">⌕</span>
                 <input type="search" id="offer-search" placeholder="Pretraži ponudu, destinaciju ili agenciju..." autocomplete="off">
             </label>
+
+            <div id="offer-suggestions" class="offer-suggestions" hidden></div>
         </section>
 
         <section class="offer-grid" id="offer-grid" aria-live="polite">

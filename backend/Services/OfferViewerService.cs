@@ -54,6 +54,9 @@ namespace TravelRedis.Services
 
             string key = $"travel:offer:{offerId}:viewers";
 
+            double inactiveBefore = DateTimeOffset.UtcNow.AddMinutes(-2).ToUnixTimeSeconds();
+            redis.RemoveRangeFromSortedSetByScore(key, 0, inactiveBefore);
+
             return redis.GetSortedSetCount(key);
         }
 

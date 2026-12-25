@@ -1,6 +1,7 @@
 using TravelRedis.Redis;
 using TravelRedis.BackgroundServices;
 using TravelRedis.Hubs;
+using TravelRedis.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +11,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSignalR();
 builder.Services.AddHostedService<NotificationSubscriber>();
-builder.Services.AddHostedService<NotificationSubscriber>();
+builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddHttpClient();
+builder.Services.AddHostedService<OfferNotificationService>();
+
 
 builder.Services.AddCors(options =>
 {

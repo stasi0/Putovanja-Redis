@@ -25,7 +25,7 @@ namespace TravelRedis.Services
 
             string key = $"travel:search:{searchTerm.ToLower()}";
 
-            redis.Set(key, results, TimeSpan.FromMinutes(5));
+            redis.Set(key, results, TimeSpan.FromMinutes(30));
         }
     }
 }

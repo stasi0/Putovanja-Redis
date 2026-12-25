@@ -22,7 +22,7 @@ namespace TravelRedis.Controllers
             return Ok("User started viewing the offer.");
         }
 
-        [HttpDelete("stop")]
+        [HttpPost("stop")]
         public IActionResult StopViewing(string offerId, string userId)
         {
             offerViewerService.UserStoppedViewing(offerId, userId);
@@ -33,6 +33,8 @@ namespace TravelRedis.Controllers
         [HttpGet("count")]
         public IActionResult GetViewerCount(string offerId)
         {
+            offerViewerService.RemoveInactiveViewers(offerId);
+
             long count = offerViewerService.GetActiveViewerCount(offerId);
 
             return Ok(count);

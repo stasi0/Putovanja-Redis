@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="stil.css">
     <script src="main.js" defer></script>
     <script src="pronadji.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+    <script src="obavestenja.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -34,6 +37,17 @@
             <div class="intro-kicker"><span class="intro-line"></span> PUTOVANJE PO TVOJOJ MERI</div>
             <h1>Pronađi ono što <em>tražiš.</em></h1>
             <p>Dobro društvo, destinacije slične tvom ukusu, mesta koja još nisu otkrili svi ili putovanja prema tvojim interesovanjima. Izaberi šta želiš da pronađeš i prepusti preporuke našoj bazi.</p>
+        </section>
+
+        <section class="search-history-section">
+            <div class="search-history-heading">
+                <p class="find-panel-kicker">TVOJE PRETHODNE PRETRAGE</p>
+                <h2>Nastavi tamo gde si stalo/la.</h2>
+            </div>
+
+            <div id="search-history-list">
+                <p class="find-note">Učitavanje istorije pretrage...</p>
+            </div>
         </section>
 
         <section class="find-options has-preference-search" aria-label="Izaberi šta želiš da pronađeš">

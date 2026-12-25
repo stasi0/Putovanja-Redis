@@ -50,6 +50,8 @@ async function startOfferViewing() {
     }, 5000);
 
     heartbeatInterval = setInterval(() => {
+        if (document.hidden) return;
+
         fetch(
             `${REDIS_API_BASE}/heartbeat?offerId=${encodeURIComponent(offerId)}&userId=${encodeURIComponent(userId)}`,
             { method: "POST" }
@@ -83,29 +85,31 @@ async function updateViewerStats() {
 }
 
 
-function stopOfferViewing() {
-    if (heartbeatInterval) {
-        clearInterval(heartbeatInterval);
-        heartbeatInterval = null;
-    }
+// function stopOfferViewing() {
+//     if (heartbeatInterval) {
+//         clearInterval(heartbeatInterval);
+//         heartbeatInterval = null;
+//     }
 
-    if (statsInterval) {
-        clearInterval(statsInterval);
-        statsInterval = null;
-    }
+//     if (statsInterval) {
+//         clearInterval(statsInterval);
+//         statsInterval = null;
+//     }
 
-    if (!offerId) return;
+//     if (!offerId) return;
 
-    fetch(
-        `${REDIS_API_BASE}/stop?offerId=${encodeURIComponent(offerId)}&userId=${encodeURIComponent(userId)}`,
-        {
-            method: "DELETE",
-            keepalive: true
-        }
-    ).catch(error => {
-        console.error("Greška pri završetku praćenja pregleda:", error);
-    });
-}
+//     fetch(
+//         `${REDIS_API_BASE}/stop?offerId=${encodeURIComponent(offerId)}&userId=${encodeURIComponent(userId)}`,
+//         {
+//             method: "DELETE",
+//             keepalive: true
+//         }
+//     ).catch(error => {
+//         console.error("Greška pri završetku praćenja pregleda:", error);
+//     });
+// }
+
+
 
 
 // =========================================
@@ -525,3 +529,42 @@ loadOffer().catch(error => {
 
 // Zaustavljanje praćenja kada korisnik napusti stranicu
 window.addEventListener("pagehide", stopOfferViewing);
+
+window.addEventListener("pagehide", () => {
+    const params = new URLSearchParams({
+        offerId: offerId,   
+        userId: userId    
+    });
+
+    fetch(`http://localhost:5254/api/OfferViewers/stop?${params}`, {
+        method: "DELETE",
+        keepalive: true     
+    });
+});
+
+
+
+function viewingUrl(action) {
+    const params = new URLSearchParams({ offerId, userId });
+    return `${REDIS_API_BASE}/${action}?${params}`;
+}
+
+function stopOfferViewing() {
+    if (offerId) navigator.sendBeacon(viewingUrl("stop"));
+}
+
+// zatvaranje ili napuštanje stranice
+window.addEventListener("pagehide", stopOfferViewing);
+
+// prelazak na drugi tab i povratak
+document.addEventListener("visibilitychange", () => {
+    if (!heartbeatInterval) return;
+
+    if (document.hidden) {
+        stopOfferViewing();
+    } else {
+        fetch(viewingUrl("start"), { method: "POST" })
+            .then(updateViewerStats)
+            .catch(console.error);
+    }
+});

@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using TravelRedis.Services;
 
@@ -8,39 +9,85 @@ namespace TravelRedis.Controllers
     public class SearchController : ControllerBase
     {
         private readonly SearchCacheService searchCacheService;
+        private readonly SearchHistoryService searchHistoryService;
 
         public SearchController()
         {
             searchCacheService = new SearchCacheService();
+            searchHistoryService = new SearchHistoryService();
         }
 
-        [HttpGet]
-        public IActionResult Search(string searchTerm)
+        // CUVANJE PRETRAGE U ISTORIJI
+        [HttpPost("history")]
+        public IActionResult SaveSearch([FromQuery] string userId, [FromQuery] string searchTerm)
         {
-            // Proveravamo da li rezultati postoje u Redis-u
-            string? cachedResults =
-                searchCacheService.GetSearchResults(searchTerm);
-
-            if (cachedResults != null)
+            if (string.IsNullOrWhiteSpace(userId) ||
+                string.IsNullOrWhiteSpace(searchTerm))
             {
-                return Ok(new
-                {
-                    source = "Redis",
-                    results = cachedResults
-                });
+                return BadRequest("Korisnički ID i pojam pretrage su obavezni.");
             }
 
-            // Simuliramo pretragu u bazi podataka
-            string results = $"Rezultati pretrage za: {searchTerm}";
+            searchHistoryService.SaveSearch(userId, searchTerm);
 
-            // Čuvamo rezultate u Redis-u
-            searchCacheService.SaveSearchResults(searchTerm, results);
-
-            return Ok(new
-            {
-                source = "Database",
-                results = results
-            });
+            return Ok(new { message = "Pretraga je sačuvana." });
         }
+
+        // DOHVATANJE ISTORIJE PRETRAGE
+        [HttpGet("history")]
+        public IActionResult GetSearchHistory([FromQuery] string userId)
+        {
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return BadRequest("Korisnički ID je obavezan.");
+            }
+
+            var history = searchHistoryService.GetSearchHistory(userId);
+
+            return Ok(history);
+        }
+
+        // PROVERA REZULTATA U REDIS KEŠU
+        [HttpGet("cache")]
+        public IActionResult GetCachedSearch([FromQuery] string searchTerm)
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+            {
+                return BadRequest("Ključ pretrage je obavezan.");
+            }
+
+            var results = searchCacheService.GetSearchResults(searchTerm);
+
+            if (results == null)
+            {
+                return NotFound();
+            }
+
+            return Content(results, "application/json");
+        }
+
+        // ČUVANJE REZULTATA U REDIS KEŠU
+        [HttpPost("cache")]
+        public IActionResult SaveCachedSearch([FromBody] SaveSearchCacheRequest request)
+        {
+            if (request == null ||
+                string.IsNullOrWhiteSpace(request.SearchTerm) ||
+                string.IsNullOrWhiteSpace(request.Results))
+            {
+                return BadRequest("Ključ pretrage i rezultati su obavezni.");
+            }
+
+            searchCacheService.SaveSearchResults(
+                request.SearchTerm,
+                request.Results
+            );
+
+            return Ok(new { message = "Rezultati su sačuvani u Redis kešu." });
+        }
+    }
+
+    public class SaveSearchCacheRequest
+    {
+        public string SearchTerm { get; set; } = "";
+        public string Results { get; set; } = "";
     }
 }

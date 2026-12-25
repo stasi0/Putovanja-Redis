@@ -5110,3 +5110,133 @@ a {
         padding: 16px 18px;
     }
 }
+
+
+
+/* ISTORIJA PRETRAGE */
+
+.search-history-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0 0 40px;
+    padding: 28px 32px;
+    box-sizing: border-box;
+    background: var(--cream-light);
+    border: 1px solid rgba(37, 61, 53, .12);
+    border-radius: 14px;
+}
+
+.search-history-heading h2 {
+    margin: 10px 0 22px;
+    color: var(--forest);
+    font: 600 28px "Playfair Display", Georgia, serif;
+}
+
+.search-history-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-history-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(37, 61, 53, .12);
+}
+
+.search-history-number {
+    color: #B9754F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.search-history-text {
+    color: var(--forest);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .search-history-section {
+        width: calc(100% - 34px);
+        padding: 22px 18px;
+    }
+}
+
+button.search-history-item {
+    width: 100%;
+    background: transparent;
+    border-width: 1px 0 0;
+    text-align: left;
+    font-family: inherit;
+}
+
+button.search-history-item:hover {
+    background: rgba(37, 61, 53, .05);
+}
+
+
+/* Polje za pretragu */
+.offer-search {
+    position: static;
+}
+
+.offer-toolbar {
+    position: relative;
+}
+
+.offer-suggestions {
+    top: 100%;
+    right: 0;
+    width: 100%;
+}
+
+.offer-suggestions {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.offer-suggestions[hidden] {
+    display: none;
+}
+
+.offer-suggestion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    background: white;
+    color: #253d35;
+    text-align: left;
+    cursor: pointer;
+}
+
+.offer-suggestion:last-child {
+    border-bottom: none;
+}
+
+.offer-suggestion:hover {
+    background: #f2f6f3;
+}
+
+.offer-suggestion strong {
+    font-size: 15px;
+}
+
+.offer-suggestion span {
+    font-size: 13px;
+    color: #666;
+}

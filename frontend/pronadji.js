@@ -1,5 +1,13 @@
 const API_BASE = "http://localhost:5170/api";
 
+let isReplayingSearchHistory = false;
+let searchUserId = localStorage.getItem("travelSearchUserId");
+
+if (!searchUserId) {
+    searchUserId = crypto.randomUUID();
+    localStorage.setItem("travelSearchUserId", searchUserId);
+}
+
 const travellerSelects = [
     document.querySelector("#companions-traveller"),
     document.querySelector("#hidden-gems-traveller")
@@ -31,6 +39,234 @@ async function fetchJson(url, options = {}) {
         throw new Error("Server nije vratio ispravan JSON odgovor.");
     }
 }
+
+async function fetchCachedSearch(searchTerm, url, options = {}) {
+    const cacheUrl = `http://localhost:5254/api/Search/cache?searchTerm=${encodeURIComponent(searchTerm)}`;
+
+    // 1. Provera da li rezultat postoji u Redis-u
+    const cacheResponse = await fetch(cacheUrl);
+
+    if (cacheResponse.ok) {
+        console.log("Rezultat preuzet iz Redis keša:", searchTerm);
+        return await cacheResponse.json();
+    }
+
+    if (cacheResponse.status !== 404) {
+        throw new Error("Greška prilikom provere Redis keša.");
+    }
+
+    // 2. Ako nema rezultata u Redis-u, preuzimamo ih iz Neo4j-a
+    const data = await fetchJson(url, options);
+
+    // 3. Čuvamo rezultat u Redis-u
+    await fetch("http://localhost:5254/api/Search/cache", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            searchTerm: searchTerm,
+            results: JSON.stringify(data)
+        })
+    });
+
+    console.log("Rezultat preuzet iz Neo4j-a i sačuvan u Redis:", searchTerm);
+
+    return data;
+}
+
+
+async function saveSearchHistory(searchTerm) {
+    if (isReplayingSearchHistory) return;
+
+    try {
+        const params = new URLSearchParams({
+            userId: searchUserId,
+            searchTerm: searchTerm
+        });
+
+        await fetchJson(
+            `http://localhost:5254/api/Search/history?${params}`,
+            { method: "POST" }
+        );
+
+        await loadSearchHistory();
+    } catch (error) {
+        console.error("Čuvanje istorije pretrage nije uspelo:", error);
+    }
+}
+
+
+async function loadSearchHistory() {
+    const container = document.querySelector("#search-history-list");
+    if (!container) return;
+
+    try {
+        const params = new URLSearchParams({ userId: searchUserId });
+
+        const history = await fetchJson(
+            `http://localhost:5254/api/Search/history?${params}`
+        );
+
+        container.replaceChildren();
+
+        if (!Array.isArray(history) || history.length === 0) {
+            setMessage(container, "Još uvek nema prethodnih pretraga.");
+            return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "search-history-list";
+
+        [... new Set(history)].forEach((search, index) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "search-history-item";
+            item.style.cursor = "pointer";
+
+            const number = document.createElement("span");
+            number.className = "search-history-number";
+            number.textContent = String(index + 1).padStart(2, "0");
+
+            const text = document.createElement("span");
+            text.className = "search-history-text";
+            text.textContent = search;
+
+            item.append(number, text);
+
+            item.addEventListener("click", () => {
+                console.log("Kliknuta istorija:", search);
+                repeatSearchFromHistory(search);
+            });
+
+            list.appendChild(item);
+        });
+
+        container.appendChild(list);
+    } catch (error) {
+        setMessage(
+            container,
+            `Istorija pretrage trenutno nije dostupna. ${error.message}`,
+            true
+        );
+    }
+}
+
+
+async function repeatSearchFromHistory(search) {
+    const findDestinationId = (name) => {
+        const destination = destinations.find((item) =>
+            getField(item, "naziv", "Naziv")?.trim().toLocaleLowerCase("sr") ===
+            name.trim().toLocaleLowerCase("sr")
+        );
+
+        return destination ? normalizeId(getField(destination, "id", "Id")) : null;
+    };
+
+    let form = null;
+
+    isReplayingSearchHistory = true;
+
+    try {
+        // 1. Saputnici
+        let match = search.match(/^Saputnici – putnik ID: (.+)$/);
+
+        if (match) {
+            document.querySelector("#companions-traveller").value = match[1];
+            form = document.querySelector("#companions-form");
+        }
+
+        // 2. Slične destinacije
+        else if (search.startsWith("Slične destinacije – ")) {
+            const name = search.replace("Slične destinacije – ", "");
+            const id = findDestinationId(name);
+
+            if (id) {
+                similarDestinationSelect.value = id;
+                form = document.querySelector("#similar-form");
+            }
+        }
+
+        // 3. Manje poznate destinacije
+        else if (match = search.match(/^Manje poznate destinacije – putnik ID: (.+)$/)) {
+            document.querySelector("#hidden-gems-traveller").value = match[1];
+            form = document.querySelector("#hidden-gems-form");
+        }
+
+        // 4. Kategorija interesovanja
+        else if (search.startsWith("Kategorija interesovanja – ")) {
+            const category = search.replace("Kategorija interesovanja – ", "");
+            preferenceCategorySelect.value = category;
+            form = document.querySelector("#preference-search-form");
+        }
+
+        // 5. Grupno putovanje
+        else if (match = search.match(/^Grupno putovanje – putnici: (.+)$/)) {
+            const selectedIds = match[1].split(",").map(id => id.trim());
+
+            document.querySelectorAll("input[name='groupTravellerIds']").forEach(checkbox => {
+                checkbox.checked = selectedIds.includes(checkbox.value);
+            });
+
+            form = document.querySelector("#group-trips-form");
+        }
+
+        // 6. Putanja između destinacija
+        else if (search.startsWith("Putanja – ")) {
+            const names = search.replace("Putanja – ", "").split(" → ");
+
+            if (names.length === 2) {
+                const originId = findDestinationId(names[0]);
+                const destinationId = findDestinationId(names[1]);
+
+                if (originId && destinationId) {
+                    pathOriginSelect.value = originId;
+                    pathDestinationSelect.value = destinationId;
+                    form = document.querySelector("#destination-path-form");
+                }
+            }
+        }
+
+        if (!form) {
+            alert("Nije moguće ponoviti ovu pretragu. Proveri da li su podaci još dostupni.");
+            return;
+        }
+
+        const panel = form.closest(".find-panel");
+        const card = form.closest(".find-option");
+
+        if (panel.hidden) {
+            card.querySelector(".find-option-trigger").click();
+        }
+
+        // pokreni pretragu
+        form.requestSubmit();
+
+        // skroluj do otvorene kartice
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        setTimeout(() => {
+            const results = form.nextElementSibling;
+
+            console.log("Forma:", form);
+            console.log("Kontejner rezultata:", results);
+            console.log("Pozicija rezultata:", results?.getBoundingClientRect().top);
+
+            results?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 500);
+
+
+    } finally {
+        isReplayingSearchHistory = false;
+    }
+}
+
 
 function addSelectOptions(select, items, placeholder, getValue, getLabel) {
     if (!select) return;
@@ -1017,11 +1253,14 @@ function configureForms() {
             return;
         }
 
+        await saveSearchHistory(`Saputnici – putnik ID: ${selectedId}`);
+
         setMessage(results, "Tražim putnike sa zajedničkim interesovanjima...");
         const submitButton = companionsForm.querySelector("button[type='submit']");
         submitButton.disabled = true;
         try {
-            const matches = await fetchJson(
+            const matches = await fetchCachedSearch(
+                `companions:${selectedId}`,
                 `${API_BASE}/Putnik/PutniciSaIstimPreferencijama?putnikId=${encodeURIComponent(selectedId)}`
             );
             renderCompanionMatches(Array.isArray(matches) ? matches : []);
@@ -1041,8 +1280,16 @@ function configureForms() {
             setMessage(results, "Izaberi polaznu destinaciju pre pretrage.", true);
             return;
         }
-
+        
         const selectedDestination = destinations.find((item) => normalizeId(getField(item, "id", "Id")) === selectedId);
+
+        if (!selectedDestination) {
+            setMessage(results, "Izabrana destinacija nije pronađena u učitanom spisku.", true);
+            return;
+        }
+
+        await saveSearchHistory(`Slične destinacije – ${getField(selectedDestination, "naziv", "Naziv")}`);
+
         if (!selectedDestination) {
             setMessage(results, "Izabrana destinacija nije pronađena u učitanom spisku.", true);
             return;
@@ -1054,7 +1301,10 @@ function configureForms() {
         try {
             const name = getField(selectedDestination, "naziv", "Naziv");
             const url = `${API_BASE}/Destinacija/PredloziSlicneDestinacije?nazivDestinacije=${encodeURIComponent(name)}`;
-            const suggestions = await fetchJson(url);
+            const suggestions = await fetchCachedSearch(
+                `similar:${selectedId}`,
+                url
+            );
             renderDestinations(
                 results,
                 suggestions,
@@ -1078,11 +1328,15 @@ function configureForms() {
             return;
         }
 
+        await saveSearchHistory(`Manje poznate destinacije – putnik ID: ${selectedId}`);
+        
+
         setMessage(results, "Tražim manje posećene destinacije koje odgovaraju interesovanjima putnika...");
         const submitButton = hiddenGemsForm.querySelector("button[type='submit']");
         submitButton.disabled = true;
         try {
-            const recommendations = await fetchJson(
+            const recommendations = await fetchCachedSearch(
+                `hidden-gems:${selectedId}`,
                 `${API_BASE}/Destinacija/PreporuciManjePoznateDestinacije/${encodeURIComponent(selectedId)}`
             );
             renderDestinations(
@@ -1109,12 +1363,17 @@ function configureForms() {
             return;
         }
 
+        await saveSearchHistory(`Kategorija interesovanja – ${category}`);
+
         setMessage(results, `Tražim destinacije povezane sa kategorijom „${category}“...`);
         if (submitButton) submitButton.disabled = true;
 
         try {
             const url = `${API_BASE}/Destinacija/PretragaDestinacijaPoPreferenciji?kategorija=${encodeURIComponent(category)}`;
-            const matches = await fetchJson(url);
+            const matches = await fetchCachedSearch(
+                `preferences:${category.toLocaleLowerCase("sr")}`,
+                url
+            );
             renderDestinations(
                 results,
                 matches,
@@ -1141,15 +1400,21 @@ function configureForms() {
             return;
         }
 
+        await saveSearchHistory(`Grupno putovanje – putnici: ${selectedIds.join(", ")}`);
+
         setMessage(results, "Povezujemo veze između putnika, interesovanja, sadržaja, destinacija i budućih putovanja...");
         const submitButton = groupTripsForm.querySelector("button[type='submit']");
         submitButton.disabled = true;
         try {
-            const recommendations = await fetchJson(`${API_BASE}/Putovanje/PreporuciZaGrupu`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ putnikIds: selectedIds })
-            });
+            const recommendations = await fetchCachedSearch(
+                `group-trips:${selectedIds.slice().sort((a, b) => a - b).join(",")}`,
+                `${API_BASE}/Putovanje/PreporuciZaGrupu`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ putnikIds: selectedIds })
+                }
+            );
             renderGroupRecommendations(recommendations);
         } catch (error) {
             setMessage(results, `Preporuka putovanja za grupu nije uspela. ${error.message}`, true);
@@ -1179,12 +1444,17 @@ function configureForms() {
         const originName = getField(origin, "naziv", "Naziv") || "polazne destinacije";
         const destinationName = getField(destination, "naziv", "Naziv") || "odredišne destinacije";
 
+        await saveSearchHistory(`Putanja – ${originName} → ${destinationName}`);
+
         setMessage(results, `Tražimo najkraću grafovsku putanju od ${originName} do ${destinationName}...`);
         const submitButton = destinationPathForm.querySelector("button[type='submit']");
         submitButton.disabled = true;
         try {
             const url = `${API_BASE}/Destinacija/PutanjaIzmedjuDestinacija?polaznaId=${encodeURIComponent(originId)}&odredisnaId=${encodeURIComponent(destinationId)}`;
-            const path = await fetchJson(url);
+            const path = await fetchCachedSearch(
+                `path:${originId}:${destinationId}`,
+                url
+            );
             renderDestinationPath(path, results);
         } catch (error) {
             const message = error.message.includes("404") || error.message.toLocaleLowerCase("sr").includes("nije pronadjena")
@@ -1202,3 +1472,4 @@ configureForms();
 loadTravellers();
 loadDestinations();
 loadPreferenceCategories();
+loadSearchHistory();

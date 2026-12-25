@@ -1,0 +1,69 @@
+```html
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obaveštenja | Grupna putovanja</title>
+
+    <link rel="stylesheet" href="stil.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="obavestenja.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="pocetna.html">
+            <img src="slike/logo.png" alt="Grupna putovanja">
+        </a>
+
+        <button class="menu-toggle" type="button"
+                aria-label="Otvori navigaciju"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-navigation" id="main-navigation">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a href="obavestenja.html" class="nav-current">Obaveštenja</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi ↗</a>
+        </nav>
+    </header>
+
+    <main class="activities-page">
+        <section class="activities-intro">
+            <div class="intro-kicker">
+                <span class="intro-line"></span> INFORMACIJE
+            </div>
+
+            <h1>Moja <em>obaveštenja</em></h1>
+            <p>Prati najnovije aktivnosti i promene na grupnim putovanjima.</p>
+        </section>
+
+        <section class="live-card">
+            <ul id="notificationList">
+                <li>Učitavanje obaveštenja...</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">
+            GRUPNA <span>PUTOVANJA</span>
+        </a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">
+            © <span id="current-year"></span> Grupna putovanja
+        </span>
+    </footer>
+
+</body>
+</html>
