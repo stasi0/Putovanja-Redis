@@ -4,8 +4,6 @@ namespace TravelRedis.Models
     {
         public string Id { get; set; } = Guid.NewGuid().ToString();
 
-        public string GroupId { get; set; } = "";
-
         public string Title { get; set; } = "";
 
         public List<string> Options { get; set; } = new();

@@ -1,42 +1,51 @@
-
 async function loadPolls() {
+    const pollList = document.getElementById("pollList");
+
     try {
-        const response = await fetch(
-            "http://localhost:5254/api/Polls/all"
-        );
-
+        const response = await fetch("http://localhost:5254/api/Polls/all");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const polls = await response.json();
+        pollList.replaceChildren();
 
-        const pollList = document.getElementById("pollList");
-        pollList.innerHTML = "";
+        if (polls.length === 0) pollList.textContent = "Još nema anketa.";
 
-        polls.forEach(poll => {
-            const pollDiv = document.createElement("div");
+        for (const poll of polls) {
+            const card = document.createElement("article");
+            card.className = "poll-card";
 
-            const title = document.createElement("h3");
+            const status = document.createElement("span");
+            status.className = poll.isActive ? "poll-status" : "poll-status closed";
+            status.textContent = poll.isActive ? "Aktivna" : "Zatvorena";
+
+            const title = document.createElement("h2");
             title.textContent = poll.title;
 
-            const status = document.createElement("p");
-            status.textContent = poll.isActive
-                ? "Status: Aktivna"
-                : "Status: Zatvorena";
+            const results = document.createElement("div");
+            results.textContent = "Učitavanje rezultata...";
 
-            const openButton = document.createElement("button");
-            openButton.textContent = "Otvori anketu";
-            openButton.onclick = () => {
-                window.location.href =
-                    `poll.html?pollId=${poll.id}`;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "poll-btn";
+            button.textContent = "Otvori anketu";
+            button.onclick = () => {
+                window.location.href = `poll.html?pollId=${encodeURIComponent(poll.id)}`;
             };
 
-            pollDiv.appendChild(title);
-            pollDiv.appendChild(status);
-            pollDiv.appendChild(openButton);
+            card.append(status, title, results, button);
+            pollList.appendChild(card);
 
-            pollList.appendChild(pollDiv);
-        });
-
+            try {
+                const r = await fetch(`http://localhost:5254/api/Polls/${poll.id}/results`);
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                prikaziRezultate(results, await r.json());
+            } catch (error) {
+                console.error(error);
+                results.textContent = "Rezultati trenutno nisu dostupni.";
+            }
+        }
     } catch (error) {
         console.error("Greška pri učitavanju anketa:", error);
+        pollList.textContent = "Ankete nisu dostupne. Proveri da li je backend pokrenut.";
     }
 }
 

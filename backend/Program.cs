@@ -2,6 +2,7 @@ using TravelRedis.Redis;
 using TravelRedis.BackgroundServices;
 using TravelRedis.Hubs;
 using TravelRedis.Services;
+using TravelRedis.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,25 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Kreiranje početne javne ankete ako još ne postoji
+var pollService = new PollService();
+var existingPolls = pollService.GetAllPolls();
+
+if (!existingPolls.Any(p => p.Title == "Koju destinaciju biste najviše voleli da posetite?"))
+{
+    pollService.CreatePoll(new Poll
+    {
+        Title = "Koju destinaciju biste najviše voleli da posetite?",
+        Options = new List<string>
+        {
+            "Sicilija",
+            "Malta",
+            "Krit",
+            "Tenerife"
+        }
+    });
+}
 
 app.UseCors("FrontendPolicy");
 

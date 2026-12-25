@@ -528,22 +528,6 @@ loadOffer().catch(error => {
 
 
 // Zaustavljanje praćenja kada korisnik napusti stranicu
-window.addEventListener("pagehide", stopOfferViewing);
-
-window.addEventListener("pagehide", () => {
-    const params = new URLSearchParams({
-        offerId: offerId,   
-        userId: userId    
-    });
-
-    fetch(`http://localhost:5254/api/OfferViewers/stop?${params}`, {
-        method: "DELETE",
-        keepalive: true     
-    });
-});
-
-
-
 function viewingUrl(action) {
     const params = new URLSearchParams({ offerId, userId });
     return `${REDIS_API_BASE}/${action}?${params}`;
@@ -553,10 +537,8 @@ function stopOfferViewing() {
     if (offerId) navigator.sendBeacon(viewingUrl("stop"));
 }
 
-// zatvaranje ili napuštanje stranice
 window.addEventListener("pagehide", stopOfferViewing);
 
-// prelazak na drugi tab i povratak
 document.addEventListener("visibilitychange", () => {
     if (!heartbeatInterval) return;
 

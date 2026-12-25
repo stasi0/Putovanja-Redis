@@ -89,5 +89,19 @@ namespace TravelRedis.Controllers
             return Ok(polls);
         }
 
+        [HttpDelete("{pollId}/delete")]
+        public IActionResult DeletePoll(string pollId)
+        {
+            try
+            {
+                pollService.DeletePoll(pollId);
+                return Ok("Anketa je uspešno obrisana.");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
     }
 }

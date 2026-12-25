@@ -1,21 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
-    <title>Anketa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anketa | Grupna putovanja</title>
+    <link rel="stylesheet" href="stil.css">
+    <link rel="stylesheet" href="ankete.css">
+    <script src="main.js" defer></script>
 </head>
 <body>
-    <h2 id="pollTitle">Anketa</h2>
+    <header class="site-header">
+        <a class="brand" href="pocetna.html"><img src="slike/logo.png" alt="Grupna putovanja"></a>
+        <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation" id="main-navigation">
+            <a href="destinacije.html">Destinacije</a>
+            <a href="putovanja.html">Putovanja</a>
+            <a href="ponude.html">Ponude</a>
+            <a href="agencije.html">Turističke agencije</a>
+            <a href="rezervacije.html">Rezervacije</a>
+            <a href="aktivnosti.html">Aktivnosti</a>
+            <a class="nav-current" href="polls.html">Ankete</a>
+            <a class="nav-highlight" href="pronadji.html">Pronađi ↗</a>
+        </nav>
+    </header>
 
-    <div id="options"></div>
+    <main class="polls-page">
+        <p><a href="polls.html">← Sve ankete</a></p>
+        <section class="poll-hero">
+            <span class="redis-badge"><span class="redis-stack" aria-hidden="true"></span> Redis anketa uživo</span>
+            <h1 id="pollTitle">Anketa</h1>
+        </section>
+        <section class="poll-card">
+            <h2>Tvoj glas</h2>
+            <div class="poll-options" id="options"></div>
+        </section>
+        <section class="poll-card">
+            <h3>Rezultati</h3>
+            <div id="results"></div>
+        </section>
+    </main>
 
-    <button id="closePollButton">Zatvori anketu</button>
-
-    <h3>Rezultati:</h3>
-    <ul id="results"></ul>
+    <footer class="site-footer">
+        <a href="pocetna.html" class="footer-brand">GRUPNA <span>PUTOVANJA</span></a>
+        <p>Otkrij svet. Podeli doživljaj.</p>
+        <span class="copyright">© <span id="current-year"></span> Grupna putovanja</span>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="rezultati.js"></script>
     <script src="poll.js"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
             <a href="agencije.html">Turističke agencije</a>
             <a href="rezervacije.html">Rezervacije</a>
             <a href="aktivnosti.html">Aktivnosti</a>
-            <a href="obavestenja.html">Obavestenja</a>
+            <a class="nav-current" href="polls.html">Ankete</a>
             <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -42,10 +42,14 @@
 
         <section class="destination-toolbar" aria-label="Pretraga destinacija">
             <div class="destination-count" id="destination-count">Istraži naše destinacije</div>
-            <label class="destination-search">
-                <span aria-hidden="true">⌕</span>
-                <input type="search" id="destination-search" placeholder="Pretraži grad ili državu..." autocomplete="off">
-            </label>
+            <div class="destination-search-wrapper">
+                <label class="destination-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="destination-search" placeholder="Pretraži grad ili državu..." autocomplete="off">
+                </label>
+
+                <div id="destination-suggestions" class="offer-suggestions" hidden></div>
+            </div>
         </section>
 
         <section class="destination-grid" id="destination-grid" aria-live="polite">

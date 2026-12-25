@@ -88,7 +88,7 @@ namespace TravelRedis.BackgroundServices
                     logger.LogError(ex, "Greška pri slanju obaveštenja o ponudi.");
                 }
 
-                await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken);
+                await Task.Delay(TimeSpan.FromMinutes(10), stoppingToken);
             }
         }
     }

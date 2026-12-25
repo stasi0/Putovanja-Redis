@@ -280,12 +280,43 @@ async function loadDestinations() {
     }
 }
 
+const suggestionsBox = document.querySelector("#destination-suggestions");
+
 searchInput?.addEventListener("input", () => {
     const term = normalize(searchInput.value);
     const filtered = allDestinations.filter(d =>
         normalize(d.naziv).includes(term) || normalize(d.drzava).includes(term)
     );
     renderDestinations(filtered);
+
+    suggestionsBox.replaceChildren();
+
+    if (!term || filtered.length === 0) {
+        suggestionsBox.hidden = true;
+        return;
+    }
+
+    filtered.slice(0, 6).forEach(destination => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "offer-suggestion";
+
+        const title = document.createElement("strong");
+        title.textContent = destination.naziv || "Nepoznata destinacija";
+
+        const country = document.createElement("span");
+        country.textContent = destination.drzava || "";
+
+        item.append(title, country);
+        item.addEventListener("click", () => {
+            window.location.href =
+                `detaljiDestinacije.html?id=${encodeURIComponent(destination.id)}`;
+        });
+
+        suggestionsBox.appendChild(item);
+    });
+
+    suggestionsBox.hidden = false;
 });
 
 loadDestinations();

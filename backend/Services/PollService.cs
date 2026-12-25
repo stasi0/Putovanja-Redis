@@ -15,7 +15,6 @@ namespace TravelRedis.Services
 
             string key = $"travel:poll:{poll.Id}";
 
-            redis.SetEntryInHash(key, "groupId", poll.GroupId);
             redis.SetEntryInHash(key, "title", poll.Title);
             redis.SetEntryInHash(key, "options", 
                 System.Text.Json.JsonSerializer.Serialize(poll.Options));
@@ -44,6 +43,9 @@ namespace TravelRedis.Services
 
             if (redis.GetValueFromHash(pollKey, "isActive") != "true")
                 throw new Exception("Anketa je zatvorena.");
+
+            if (redis.GetAllEntriesFromHash(votesKey).ContainsKey(userId))
+                throw new Exception("Već ste glasali u ovoj anketi.");
 
             // Proveravamo da li je opcija validna
             string? optionsJson = redis.GetValueFromHash(pollKey, "options");
@@ -120,7 +122,6 @@ namespace TravelRedis.Services
             return new Poll
             {
                 Id = pollId,
-                GroupId = data["groupId"],
                 Title = data["title"],
                 Options = System.Text.Json.JsonSerializer
                     .Deserialize<List<string>>(data["options"]) ?? new List<string>(),
@@ -174,6 +175,24 @@ namespace TravelRedis.Services
             }
 
             return polls;
+        }
+
+        public void DeletePoll(string pollId)
+        {
+            using var redis = new RedisClient(
+                TravelRedis.Redis.RedisConfig.Host,
+                TravelRedis.Redis.RedisConfig.Port
+            );
+
+            string pollKey = $"travel:poll:{pollId}";
+            string votesKey = $"travel:poll:{pollId}:votes";
+
+            if (!redis.ContainsKey(pollKey))
+                throw new Exception("Anketa ne postoji.");
+
+            redis.Remove(pollKey);
+            redis.Remove(votesKey);
+            redis.RemoveItemFromSet("travel:polls", pollId);
         }
 
     }

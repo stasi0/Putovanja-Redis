@@ -28,8 +28,8 @@
             <a href="agencije.html">Turističke agencije</a>
             <a href="rezervacije.html">Rezervacije</a>
             <a href="aktivnosti.html">Aktivnosti</a>
-            <a href="obavestenja.html">Obavestenja</a>
 
+            <a class="nav-current" href="polls.html">Ankete</a>
             <a class="nav-highlight" href="pronadji.html">Pronađi <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -43,12 +43,15 @@
 
         <section class="offer-toolbar" aria-label="Pretraga ponuda">
             <div class="offer-count" id="offer-count">Istraži naše ponude</div>
-            <label class="offer-search">
-                <span aria-hidden="true">⌕</span>
-                <input type="search" id="offer-search" placeholder="Pretraži ponudu, destinaciju ili agenciju..." autocomplete="off">
-            </label>
 
-            <div id="offer-suggestions" class="offer-suggestions" hidden></div>
+            <div class="offer-search-wrapper">
+                <label class="offer-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="offer-search" placeholder="Pretraži ponudu, destinaciju ili agenciju..." autocomplete="off">
+                </label>
+
+                <div id="offer-suggestions" class="offer-suggestions" hidden></div>
+            </div>
         </section>
 
         <section class="offer-grid" id="offer-grid" aria-live="polite">
