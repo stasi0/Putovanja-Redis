@@ -369,6 +369,7 @@ async function loadData() {
     updateActivityPricing();
 }
 
+
 async function submitBooking(url, payload, button, formType) {
     button.disabled = true;
     const originalText = button.innerHTML;
@@ -378,7 +379,10 @@ async function submitBooking(url, payload, button, formType) {
     try {
         const response = await fetch(url, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
             body: JSON.stringify(payload)
         });
 
@@ -386,25 +390,53 @@ async function submitBooking(url, payload, button, formType) {
             const detail = await response.text().catch(() => "");
             throw new Error(
                 detail
-                    ? `Rezervacija nije kreirana (${response.status}): ${detail}`
-                    : `Rezervacija nije kreirana (${response.status}). Proveri podatke i backend odgovor.`
+                    ? `Rezervacija nije primljena (${response.status}): ${detail}`
+                    : `Rezervacija nije primljena (${response.status}).`
             );
+        }
+
+        if (response.status === 202) {
+            const result = await response.json();
+
+            showFormMessage(
+                formType,
+                result.message || "Rezervacija je primljena i čeka obradu."
+            );
+
+            return true;
         }
 
         const result = await response.json();
         const id = result?.id ?? result?.Id ?? "";
-        const label = id ? `Rezervacija #${id} je uspešno kreirana.` : "Rezervacija je uspešno kreirana.";
-        showFormMessage(formType, `${label} Povezana je sa izabranim putnikom i odabranim ${formType === "trip" ? "putovanjem" : "aktivnošću"}. Status: Evidentirana.`);
+
+        const label = id
+            ? `Rezervacija #${id} je uspešno kreirana.`
+            : "Rezervacija je uspešno kreirana.";
+
+        showFormMessage(
+            formType,
+            `${label} Povezana je sa izabranim putnikom i odabranim ${formType === "trip" ? "putovanjem" : "aktivnošću"}. Status: Evidentirana.`
+        );
+
         return true;
+
     } catch (error) {
-        showFormMessage(formType, error.message || "Došlo je do greške pri slanju rezervacije.", true);
+        showFormMessage(
+            formType,
+            error.message || "Došlo je do greške pri slanju rezervacije.",
+            true
+        );
+
         return false;
+
     } finally {
         button.innerHTML = originalText;
+
         if (formType === "trip") button.disabled = false;
         else updateActivityPricing();
     }
 }
+
 
 tripChoice.addEventListener("change", updateTripPreview);
 tripPeople.addEventListener("input", updateTripTotal);
@@ -436,7 +468,7 @@ tripForm.addEventListener("submit", async (event) => {
     }
 
     const success = await submitBooking(
-        `${API_BASE_URL}/RezervacijaPutovanja/KreirajRezervaciju`,
+        "http://localhost:5254/api/Reservation/putovanje",
         payload,
         tripSubmit,
         "trip"
@@ -473,7 +505,7 @@ activityForm.addEventListener("submit", async (event) => {
     }
 
     const success = await submitBooking(
-        `${API_BASE_URL}/RezervacijaAktivnosti/KreirajRezervaciju`,
+        "http://localhost:5254/api/Reservation/aktivnost",
         payload,
         activitySubmit,
         "activity"

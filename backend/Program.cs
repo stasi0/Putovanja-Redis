@@ -14,6 +14,8 @@ builder.Services.AddSignalR();
 builder.Services.AddHostedService<NotificationSubscriber>();
 builder.Services.AddSingleton<NotificationService>();
 builder.Services.AddHttpClient();
+builder.Services.AddSingleton<ReservationQueueService>();
+builder.Services.AddHostedService<ReservationQueueProcessor>();
 builder.Services.AddHostedService<OfferNotificationService>();
 
 
